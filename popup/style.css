@@ -1,0 +1,182 @@
+/* 1. Les couleurs, définies une seule fois */
+:root {
+    --fond: #17181c;
+    --carte: #23252b;
+    --bord: #3a3d46;
+    --texte: #f2f3f5;
+    --discret: #9a9fab;
+    --accent: #d62f32;
+    --accent-survol: #b92327;
+    color-scheme: dark; /* menu déroulant natif en sombre */
+}
+
+/* 2. La base */
+* {
+    box-sizing: border-box; /* padding et bordure comptés dans la largeur */
+}
+
+body {
+    width: 640px; /* largeur du popup */
+    margin: 0;
+    padding: 16px;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+}
+
+h1,
+h2 {
+    margin: 0;
+}
+
+/* 3. Les deux colonnes */
+.partie_video {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.titre_previews {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 0; /* autorise la colonne à rétrécir */
+}
+
+.titre_previews h1 {
+    font-size: 16px;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+}
+
+.titre_previews img {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* garde les proportions d'une vidéo */
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--carte);
+}
+
+.option {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 240px;
+}
+
+/* 4. Les trois lignes d'options partagent le même style */
+.qualiter,
+.dowloads,
+.playlist {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* libellé à gauche, contrôle à droite */
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 12px;
+    background: var(--carte);
+    border-radius: 8px;
+}
+
+.option h2 {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* 5. Menu et bouton "choisir" */
+select,
+#ouvrir_explorateur {
+    padding: 6px 8px;
+    background: var(--fond);
+    color: var(--texte);
+    border: 1px solid var(--bord);
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+select {
+    min-width: 0;
+    max-width: 130px;
+}
+
+#ouvrir_explorateur:hover {
+    border-color: var(--discret);
+}
+
+/* 6. L'interrupteur */
+.switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 22px;
+    cursor: pointer;
+}
+
+/* la vraie case est invisible mais reste utilisable au clavier */
+.switch input {
+    position: absolute;
+    opacity: 0;
+}
+
+/* le rail */
+.slider {
+    position: absolute;
+    inset: 0;
+    background: var(--bord);
+    border-radius: 22px;
+    transition: background 0.2s;
+}
+
+/* le rond */
+.slider::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+/* "+" vise l'élément placé juste après la case cochée */
+.switch input:checked + .slider {
+    background: var(--accent);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(18px);
+}
+
+/* 7. Le bouton principal */
+#start_dowloads {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#start_dowloads h2 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#start_dowloads:hover {
+    background: var(--accent-survol);
+}
+
+/* 8. Contour visible quand on navigue au clavier */
+button:focus-visible,
+select:focus-visible,
+.switch input:focus-visible + .slider {
+    outline: 2px solid var(--texte);
+    outline-offset: 2px;
+}
